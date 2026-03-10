@@ -439,6 +439,15 @@ void SX1276SetMaxPayloadLength( RadioModems_t modem, uint8_t max );
 void SX1276SetPublicNetwork( bool enable );
 
 /*!
+ * \brief Sets the custom sync word.
+ *
+ * \remark Applies to LoRa modem only
+ *
+ * \param [IN] syncWord 16-bit sync word
+ */
+void SX1276SetSyncWord( uint16_t syncWord );
+
+/*!
  * \brief Gets the time required for the board plus radio to get out of sleep.[ms]
  *
  * \retval time Radio plus board wakeup time in ms.

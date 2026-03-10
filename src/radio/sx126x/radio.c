@@ -310,6 +310,15 @@ void RadioSetMaxPayloadLength( RadioModems_t modem, uint8_t max );
 void RadioSetPublicNetwork( bool enable );
 
 /*!
+ * \brief Sets the custom sync word.
+ *
+ * \remark Applies to LoRa modem only
+ *
+ * \param [IN] syncWord 16-bit sync word
+ */
+void RadioSetSyncWord( uint16_t syncWord );
+
+/*!
  * \brief Gets the time required for the board plus radio to get out of sleep.[ms]
  *
  * \retval time Radio plus board wakeup time in ms.
@@ -371,6 +380,7 @@ const struct Radio_s Radio =
     RadioReadBuffer,
     RadioSetMaxPayloadLength,
     RadioSetPublicNetwork,
+    RadioSetSyncWord,
     RadioGetWakeupTime,
     RadioIrqProcess,
     // Available on SX126x only
@@ -1219,6 +1229,13 @@ void RadioSetPublicNetwork( bool enable )
         SX126xWriteRegister( REG_LR_SYNCWORD, ( LORA_MAC_PRIVATE_SYNCWORD >> 8 ) & 0xFF );
         SX126xWriteRegister( REG_LR_SYNCWORD + 1, LORA_MAC_PRIVATE_SYNCWORD & 0xFF );
     }
+}
+
+void RadioSetSyncWord( uint16_t syncWord )
+{
+    RadioSetModem( MODEM_LORA );
+    SX126xWriteRegister( REG_LR_SYNCWORD, ( syncWord >> 8 ) & 0xFF );
+    SX126xWriteRegister( REG_LR_SYNCWORD + 1, syncWord & 0xFF );
 }
 
 uint32_t RadioGetWakeupTime( void )

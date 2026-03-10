@@ -1231,6 +1231,12 @@ void SX1272SetPublicNetwork( bool enable )
     }
 }
 
+void SX1272SetSyncWord( uint16_t syncWord )
+{
+    SX1272SetModem( MODEM_LORA );
+    SX1272Write( REG_LR_SYNCWORD, syncWord & 0xFF );
+}
+
 uint32_t SX1272GetWakeupTime( void )
 {
     return SX1272GetBoardTcxoWakeupTime( ) + RADIO_WAKEUP_TIME;

@@ -307,6 +307,15 @@ void RadioSetMaxPayloadLength( RadioModems_t modem, uint8_t max );
 void RadioSetPublicNetwork( bool enable );
 
 /*!
+ * \brief Sets the custom sync word.
+ *
+ * \remark Applies to LoRa modem only
+ *
+ * \param [IN] syncWord 16-bit sync word
+ */
+void RadioSetSyncWord( uint16_t syncWord );
+
+/*!
  * \brief Gets the time required for the board plus radio to get out of sleep.[ms]
  *
  * \retval time Radio plus board wakeup time in ms.
@@ -360,6 +369,7 @@ const struct Radio_s Radio = {
     RadioReadBuffer,
     RadioSetMaxPayloadLength,
     RadioSetPublicNetwork,
+    RadioSetSyncWord,
     RadioGetWakeupTime,
     RadioIrqProcess,
     // Available on LR1110 only
@@ -1165,6 +1175,12 @@ void RadioSetPublicNetwork( bool enable )
         // Change LoRa modem SyncWord
         lr1110_radio_set_lora_sync_word( &LR1110, LR1110_RADIO_LORA_NETWORK_PRIVATE );
     }
+}
+
+void RadioSetSyncWord( uint16_t syncWord )
+{
+    RadioSetModem( MODEM_LORA );
+    lr1110_radio_set_lora_sync_word( &LR1110, syncWord );
 }
 
 uint32_t RadioGetWakeupTime( void )
